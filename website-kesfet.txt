@@ -1,0 +1,77 @@
+
+
+python3 -m http.server 8080
+
+http://localhost:8080
+
+Ctrl-c
+
+
+
+
+
+========================================
+  WEBVERSE PROJESİ ÇALIŞTIRMA KOMUTLARI
+========================================
+
+📂 PROJE DİZİNİ:
+/Users/nzbmod/.gemini/antigravity/scratch/website-explorer
+
+
+🚀 PROJEYİ ÇALIŞTIRMA:
+------------------------
+
+1. Terminal'i açın
+
+2. Proje dizinine gidin:
+   cd /Users/nzbmod/Desktop/website-explorer
+
+3. Web sunucusunu başlatın:
+   python3 -m http.server 8080
+
+4. Tarayıcınızda şu adresi açın:
+   http://localhost:8080
+
+
+⏹️ PROJEYİ KAPATMA:
+------------------------
+
+Terminalde CTRL + C tuşlarına basın
+
+
+📝 NOTLAR:
+------------------------
+- Sunucu başladıktan sonra terminal penceresini kapatmayın
+- Projeyi kullanırken terminal açık kalmalı
+- Farklı bir port kullanmak isterseniz (örn: 3000):
+  python3 -m http.server 3000
+  Sonra: http://localhost:3000
+
+- Alternatif sunucu başlatma yöntemleri:
+  
+  Port 8000 için:
+  python3 -m http.server
+  
+  Node.js kullanıyorsanız (http-server kurulu ise):
+  npx http-server -p 8080
+
+
+🔍 SORUN GİDERME:
+------------------------
+
+Port zaten kullanımda hatası alırsanız:
+1. Farklı bir port deneyin (örn: 8081, 8082)
+2. Veya çalışan sunucuyu bulup kapatın:
+   lsof -ti:8080 | xargs kill -9
+
+
+💡 HIZLI BAŞLATMA:
+------------------------
+
+Tek komutla başlatmak için terminal'de:
+cd /Users/nzbmod/Desktop/website-explorer && python3 -m http.server 8080
+
+
+========================================
+Oluşturulma Tarihi: 2025-11-30
+========================================

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebVerse - Site Keşif</title>
+    <meta name="description" content="Reddit'ten derlenen 1000+ websitesi.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Compact Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo" onclick="resetToHome()" style="cursor: pointer;">WebVerse</h1>
+                <div class="header-actions">
+                    <button id="randomBtn" class="header-btn">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 10h4m10 0h-4m-2-7l7 7-7 7" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Rastgele
+                    </button>
+                    <button id="favoritesBtn" class="header-btn">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M10 3.5L11.5 8.5H16.5L12.5 11.5L14 16.5L10 13.5L6 16.5L7.5 11.5L3.5 8.5H8.5L10 3.5Z"
+                                stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        Favoriler (<span id="favCount">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Site ara..." class="search-input">
+                <button id="aiSearchBtn" class="ai-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 1L10 6H15L11 9L13 15L8 11L3 15L5 9L1 6H6L8 1Z" fill="currentColor" />
+                    </svg>
+                    AI Ara
+                </button>
+            </div>
+
+            <!-- AI Results -->
+            <div id="aiResults" class="ai-results hidden">
+                <button id="closeAiResults" class="close-ai">×</button>
+                <div id="aiResultsContent" class="ai-content"></div>
+            </div>
+
+            <!-- Filter -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tümü (<span id="allCount">0</span>)</button>
+                <button class="filter-btn" data-filter="favorites">Favoriler (<span id="favTabCount">0</span>)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sites Grid -->
+    <main class="main">
+        <div class="container">
+            <div id="websitesGrid" class="sites-grid"></div>
+
+            <div id="loadingSpinner" class="loading">
+                <div class="spinner"></div>
+                <p>Yükleniyor...</p>
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <p>Sonuç bulunamadı</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="favoritesModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Favorilerim</h2>
+                <button id="closeFavModal" class="close-btn">×</button>
+            </div>
+            <div class="modal-search">
+                <input type="text" id="favSearchInput" placeholder="Favorilerde ara..." class="search-input">
+            </div>
+            <div id="favoritesContent" class="fav-content"></div>
+        </div>
+    </div>
+
+    <div id="addFavModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-box modal-small">
+            <div class="modal-header">
+                <h2>Favorilere Ekle</h2>
+                <button class="close-btn" onclick="closeAddFavModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Site</label>
+                    <input type="text" id="favSiteName" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Etiketler (virgülle ayırın)</label>
+                    <input type="text" id="favTags" class="form-input" placeholder="tasarım, araç, eğitim">
+                </div>
+                <div class="form-group">
+                    <label>Notlar</label>
+                    <textarea id="favNotes" class="form-input" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeAddFavModal()" class="btn-cancel">İptal</button>
+                <button onclick="saveFavorite()" class="btn-save">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
